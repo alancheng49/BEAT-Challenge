@@ -1,0 +1,760 @@
+config:
+  building_type: Warehouse
+  capacity_kwh: 450.0
+  carbon_method: month_hour
+  carbon_profile_id: c44b74a32c09330c1094a2560714186e9c5b70d6a7395ff1b079468c2f5061dc
+  carbon_reference_year: 2019
+  carbon_region: MISO
+  carbon_source: OGE v0.8.0
+  charge_efficiency: 0.95
+  climate_zone: 6A
+  contract_capacity_kw: 0.0
+  discharge_efficiency: 0.95
+  feed_in_price: 0.0
+  floor_area_class: 100k-200k
+  grid_export_limit_kw: 0.0
+  grid_import_limit_kw: 1000000000.0
+  initial_soc_frac: 0.5
+  last_year_retail_bills:
+  - - 1
+    - 153227.064
+    - 372.939
+    - 15622.11
+    - 2424.11
+    - 12.0
+    - 18058.22
+  - - 2
+    - 127667.304
+    - 331.884
+    - 13016.19
+    - 2157.24
+    - 12.0
+    - 15185.44
+  - - 3
+    - 81600.534
+    - 239.426
+    - 8319.5
+    - 1556.27
+    - 12.0
+    - 9887.77
+  - - 4
+    - 67389.833
+    - 244.631
+    - 6870.66
+    - 1590.1
+    - 12.0
+    - 8472.76
+  - - 5
+    - 54979.224
+    - 223.501
+    - 5605.35
+    - 1452.76
+    - 12.0
+    - 7070.11
+  - - 6
+    - 56250.985
+    - 241.649
+    - 5735.01
+    - 1570.72
+    - 12.0
+    - 7317.73
+  - - 7
+    - 59576.456
+    - 231.476
+    - 6074.06
+    - 1504.59
+    - 12.0
+    - 7590.65
+  - - 8
+    - 65610.943
+    - 230.153
+    - 6689.3
+    - 1496.0
+    - 12.0
+    - 8197.29
+  - - 9
+    - 60307.564
+    - 231.624
+    - 6148.6
+    - 1505.56
+    - 12.0
+    - 7666.15
+  - - 10
+    - 66220.347
+    - 221.875
+    - 6751.43
+    - 1442.19
+    - 12.0
+    - 8205.61
+  - - 11
+    - 100053.093
+    - 279.853
+    - 10200.81
+    - 1819.04
+    - 12.0
+    - 12031.85
+  - - 12
+    - 115556.95
+    - 271.213
+    - 11781.49
+    - 1762.88
+    - 12.0
+    - 13556.38
+  latitude_deg: 45
+  longitude_deg: -93
+  power_max_kw: 220.0
+  pv_kwp: 202.0
+  retail_tariff:
+    currency: USD
+    demand_measurement: hourly_max
+    demand_rates: []
+    demand_weekday: []
+    demand_weekend: []
+    effective_end: '2022-09-30'
+    effective_start: '2019-05-29'
+    energy_rates:
+    - 0.10195399999999999
+    energy_weekday:
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    energy_weekend:
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    fixed_charge_daily: 0.0
+    fixed_charge_monthly: 12.0
+    flat_demand_rates:
+    - 6.5
+    - 6.5
+    - 6.5
+    - 6.5
+    - 6.5
+    - 6.5
+    - 6.5
+    - 6.5
+    - 6.5
+    - 6.5
+    - 6.5
+    - 6.5
+    rate_label: 5d93b2045457a35f5c61b9f1
+    rate_name: General Service With Demand Meter (Rate Code 25)
+    reference_id: us-state-commercial-v3-MN
+    reference_notes:
+    - One published commercial reference per state. The source utility identifies
+      the rate source, not the building supplier or a statewide average.
+    - Use the same frozen archived tables for every bill, including the last-year
+      reference bills. Source effective dates identify the snapshot, not a historical
+      scenario bill year; no inflation adjustment is applied.
+    - Use hourly local-standard-time bins and weekday/weekend schedules, without holiday,
+      daylight-saving or billing-cycle seasonal prorating exceptions.
+    - Demand uses monthly maxima of hourly real-power import, with separately billed
+      flat and TOU components. Contracted-capacity floors, minimum bills, demand ratchets
+      and reactive-power adjustments are outside this declared reference model.
+    - Assume one meter, no exports and no export credit. Encoded source adjustments
+      are retained as frozen values; unencoded taxes, optional riders and later adjustments
+      are outside the reference model.
+    - Original territory, customer-size, voltage, phase and enrollment eligibility
+      are waived for the contest scaled buildings; source-specific assumptions are
+      listed below.
+    - "Frozen Minnesota Power Inc \u2014 General Service With Demand Meter (Rate Code\
+      \ 25) structured commercial reference for MN."
+    - 'Use Minnesota Power ordinary General Service With Demand Meter Rate 25: flat
+      energy plus monthly maximum-demand and monthly customer charges. It is the reference
+      for the entire state group, including buildings from other utility areas.'
+    - Waive original less-than-10000-kW/actual territory/enrollment/phase conditions;
+      exclude minimum contract demand, phase-specific minimum monthly bills, power-factor
+      adjustments, optional riders and local franchise fees not encoded in the snapshot.
+    - Ordinary General Service source uses 15-minute maximum with a contractual minimum;
+      an 11-month demand lookback appears in other schedules/temporary riders and
+      is not asserted to be part of this selected reference.
+    reference_region: MN
+    source_sha256: c4d3dd2402448228e793d21f9e63ee9f7e3dd6887950a9e18b283a9abd2f5186
+    source_snapshot: U.S. Utility Rate Database (URDB), archived 2025 snapshot
+    source_url: https://apps.openei.org/USURDB/rate/view/5d93b2045457a35f5c61b9f1
+    utility_eia_id: '12647'
+    utility_name: Minnesota Power Inc
+    utility_tariff_url: http://www.mnpower.com/CustomerService/RateBook
+  reveal_current_slot: false
+  slot_length_h: 1.0
+  soc_max_frac: 1.0
+  soc_min_frac: 0.1
+  state: MN
+config_hash: 17f950c0364248bb
+format: 4
+is_public: true
+scenario_id: beat26-v6-us-retail-training-b38
+segments:
+  training:
+  - 0
+  - 8760

@@ -1,0 +1,759 @@
+config:
+  building_type: PrimarySchool
+  capacity_kwh: 450.0
+  carbon_method: month_hour
+  carbon_profile_id: 216ca351cc70b63430de598e639b4afe3a5a061a200084e72e45d920df30a794
+  carbon_reference_year: 2019
+  carbon_region: FPL
+  carbon_source: OGE v0.8.0
+  charge_efficiency: 0.95
+  climate_zone: 1A
+  contract_capacity_kw: 0.0
+  discharge_efficiency: 0.95
+  feed_in_price: 0.0
+  floor_area_class: 50k-100k
+  grid_export_limit_kw: 0.0
+  grid_import_limit_kw: 1000000000.0
+  initial_soc_frac: 0.5
+  last_year_retail_bills:
+  - - 1
+    - 61700.823
+    - 281.821
+    - 3000.51
+    - 3167.67
+    - 26.48
+    - 6194.66
+  - - 2
+    - 65654.415
+    - 261.626
+    - 3192.77
+    - 2940.67
+    - 26.48
+    - 6159.93
+  - - 3
+    - 50335.969
+    - 278.849
+    - 2447.84
+    - 3134.26
+    - 26.48
+    - 5608.58
+  - - 4
+    - 62410.942
+    - 315.401
+    - 3035.04
+    - 3545.11
+    - 26.48
+    - 6606.64
+  - - 5
+    - 83432.802
+    - 325.092
+    - 4057.34
+    - 3654.04
+    - 26.48
+    - 7737.85
+  - - 6
+    - 82090.971
+    - 334.496
+    - 3992.08
+    - 3759.74
+    - 26.48
+    - 7778.3
+  - - 7
+    - 51695.396
+    - 295.751
+    - 2513.95
+    - 3324.25
+    - 26.48
+    - 5864.67
+  - - 8
+    - 55720.994
+    - 340.011
+    - 2709.71
+    - 3821.72
+    - 26.48
+    - 6557.91
+  - - 9
+    - 92596.434
+    - 363.981
+    - 4502.96
+    - 4091.14
+    - 26.48
+    - 8620.59
+  - - 10
+    - 96586.686
+    - 368.244
+    - 4697.01
+    - 4139.07
+    - 26.48
+    - 8862.56
+  - - 11
+    - 80366.908
+    - 320.337
+    - 3908.24
+    - 3600.59
+    - 26.48
+    - 7535.31
+  - - 12
+    - 63612.379
+    - 296.106
+    - 3093.47
+    - 3328.23
+    - 26.48
+    - 6448.18
+  latitude_deg: 26
+  longitude_deg: -80
+  power_max_kw: 220.0
+  pv_kwp: 344.0
+  retail_tariff:
+    currency: USD
+    demand_measurement: hourly_max
+    demand_rates: []
+    demand_weekday: []
+    demand_weekend: []
+    effective_end: '2021-12-31'
+    effective_start: '2021-01-01'
+    energy_rates:
+    - 0.04863
+    energy_weekday:
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    energy_weekend:
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    fixed_charge_daily: 0.0
+    fixed_charge_monthly: 26.48
+    flat_demand_rates:
+    - 11.24
+    - 11.24
+    - 11.24
+    - 11.24
+    - 11.24
+    - 11.24
+    - 11.24
+    - 11.24
+    - 11.24
+    - 11.24
+    - 11.24
+    - 11.24
+    rate_label: 6063619e5457a3dc6e6b48b6
+    rate_name: GSD-1 (General Service Demand)
+    reference_id: us-state-commercial-v3-FL
+    reference_notes:
+    - One published commercial reference per state. The source utility identifies
+      the rate source, not the building supplier or a statewide average.
+    - Use the same frozen archived tables for every bill, including the last-year
+      reference bills. Source effective dates identify the snapshot, not a historical
+      scenario bill year; no inflation adjustment is applied.
+    - Use hourly local-standard-time bins and weekday/weekend schedules, without holiday,
+      daylight-saving or billing-cycle seasonal prorating exceptions.
+    - Demand uses monthly maxima of hourly real-power import, with separately billed
+      flat and TOU components. Contracted-capacity floors, minimum bills, demand ratchets
+      and reactive-power adjustments are outside this declared reference model.
+    - Assume one meter, no exports and no export credit. Encoded source adjustments
+      are retained as frozen values; unencoded taxes, optional riders and later adjustments
+      are outside the reference model.
+    - Original territory, customer-size, voltage, phase and enrollment eligibility
+      are waived for the contest scaled buildings; source-specific assumptions are
+      listed below.
+    - "Frozen Florida Power & Light Co. \u2014 GSD-1 (General Service Demand) structured\
+      \ commercial reference for FL."
+    - Use ordinary GSD-1 flat energy plus monthly maximum-demand charge; encoded energy
+      and demand adjustments are retained.
+    - Waive original service-class bounds (archived 20-500 kW), one-year enrollment
+      and actual territory; use measured hourly maximum with no source contracted/minimum-demand
+      floor or reactive-power adjustment.
+    - Official newer GSD-1 describes 30-minute/PF-adjusted demand and a 25 kW minimum
+      for smaller agreed accounts; these unencoded contractual terms are not reconstructed
+      in the reference model.
+    reference_region: FL
+    source_sha256: f3ac156558dadffea7c0b4e2d0be2be1417073c410619a7bd1aef126b048c040
+    source_snapshot: U.S. Utility Rate Database (URDB), archived 2025 snapshot
+    source_url: https://apps.openei.org/USURDB/rate/view/6063619e5457a3dc6e6b48b6
+    utility_eia_id: '6452'
+    utility_name: Florida Power & Light Co.
+    utility_tariff_url: https://www.fpl.com/rates/pdf/electric-tariff-section8.pdf
+  reveal_current_slot: false
+  slot_length_h: 1.0
+  soc_max_frac: 1.0
+  soc_min_frac: 0.1
+  state: FL
+config_hash: f17d75d07ff658e3
+format: 4
+is_public: true
+scenario_id: beat26-v6-us-retail-training-b20
+segments:
+  training:
+  - 0
+  - 8760

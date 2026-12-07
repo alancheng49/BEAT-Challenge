@@ -1,0 +1,764 @@
+config:
+  building_type: PrimarySchool
+  capacity_kwh: 250.0
+  carbon_method: month_hour
+  carbon_profile_id: a6f5c15de123165176f0693279d5713fcca774f8b5439729d77097ba4e5e7d44
+  carbon_reference_year: 2019
+  carbon_region: PJM
+  carbon_source: OGE v0.8.0
+  charge_efficiency: 0.95
+  climate_zone: 5A
+  contract_capacity_kw: 0.0
+  discharge_efficiency: 0.95
+  feed_in_price: 0.0
+  floor_area_class: 25k-50k
+  grid_export_limit_kw: 0.0
+  grid_import_limit_kw: 1000000000.0
+  initial_soc_frac: 0.5
+  last_year_retail_bills:
+  - - 1
+    - 75950.168
+    - 459.412
+    - 6202.09
+    - 3601.79
+    - 24.24
+    - 9828.12
+  - - 2
+    - 56493.481
+    - 412.132
+    - 4613.26
+    - 3231.11
+    - 24.24
+    - 7868.61
+  - - 3
+    - 40172.164
+    - 235.168
+    - 3280.46
+    - 1843.72
+    - 24.24
+    - 5148.42
+  - - 4
+    - 32066.099
+    - 241.503
+    - 2618.52
+    - 1893.39
+    - 24.24
+    - 4536.14
+  - - 5
+    - 21591.646
+    - 107.495
+    - 1763.17
+    - 842.76
+    - 24.24
+    - 2630.18
+  - - 6
+    - 21876.105
+    - 129.072
+    - 1671.33
+    - 1011.92
+    - 24.24
+    - 2707.5
+  - - 7
+    - 13515.537
+    - 126.423
+    - 1032.59
+    - 991.15
+    - 24.24
+    - 2047.98
+  - - 8
+    - 16549.242
+    - 121.132
+    - 1264.36
+    - 949.67
+    - 24.24
+    - 2238.27
+  - - 9
+    - 25791.756
+    - 128.977
+    - 1970.49
+    - 1011.18
+    - 24.24
+    - 3005.91
+  - - 10
+    - 27914.117
+    - 152.769
+    - 2279.47
+    - 1197.71
+    - 24.24
+    - 3501.42
+  - - 11
+    - 49628.063
+    - 264.81
+    - 4052.63
+    - 2076.11
+    - 24.24
+    - 6152.97
+  - - 12
+    - 50017.446
+    - 308.077
+    - 4084.42
+    - 2415.32
+    - 24.24
+    - 6523.99
+  latitude_deg: 42
+  longitude_deg: -88
+  power_max_kw: 120.0
+  pv_kwp: 104.0
+  retail_tariff:
+    currency: USD
+    demand_measurement: hourly_max
+    demand_rates: []
+    demand_weekday: []
+    demand_weekend: []
+    effective_end: '2022-08-09'
+    effective_start: '2021-06-01'
+    energy_rates:
+    - 0.08166000000000001
+    - 0.0764
+    energy_weekday:
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    energy_weekend:
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    fixed_charge_daily: 0.0
+    fixed_charge_monthly: 24.24
+    flat_demand_rates:
+    - 7.84
+    - 7.84
+    - 7.84
+    - 7.84
+    - 7.84
+    - 7.84
+    - 7.84
+    - 7.84
+    - 7.84
+    - 7.84
+    - 7.84
+    - 7.84
+    rate_label: 60e771195457a3fc068b4568
+    rate_name: BES-Small Load Delivery Class (Secondary)
+    reference_id: us-state-commercial-v3-IL
+    reference_notes:
+    - One published commercial reference per state. The source utility identifies
+      the rate source, not the building supplier or a statewide average.
+    - Use the same frozen archived tables for every bill, including the last-year
+      reference bills. Source effective dates identify the snapshot, not a historical
+      scenario bill year; no inflation adjustment is applied.
+    - Use hourly local-standard-time bins and weekday/weekend schedules, without holiday,
+      daylight-saving or billing-cycle seasonal prorating exceptions.
+    - Demand uses monthly maxima of hourly real-power import, with separately billed
+      flat and TOU components. Contracted-capacity floors, minimum bills, demand ratchets
+      and reactive-power adjustments are outside this declared reference model.
+    - Assume one meter, no exports and no export credit. Encoded source adjustments
+      are retained as frozen values; unencoded taxes, optional riders and later adjustments
+      are outside the reference model.
+    - Original territory, customer-size, voltage, phase and enrollment eligibility
+      are waived for the contest scaled buildings; source-specific assumptions are
+      listed below.
+    - "Frozen Commonwealth Edison Co \u2014 BES-Small Load Delivery Class (Secondary)\
+      \ structured commercial reference for IL."
+    - Use archived BES Small Load Secondary seasonal flat energy, monthly maximum-demand
+      charge and monthly customer charge.
+    - The source explicitly combines Delivery Service Charges and Purchased Electricity
+      Charges (Standard Offer Service), plus encoded riders; do not label it delivery-only
+      merely because its name contains Delivery Class.
+    - Waive original ComEd territory/voltage/phase/class enrollment bounds; freeze
+      the supply/rider snapshot rather than recomputing later monthly purchased-electricity
+      adjustments.
+    - The original utility PDF URLs were unavailable in this review; numeric authority
+      is the pinned URDB snapshot, not an independently reconstructed historical full
+      bill.
+    reference_region: IL
+    source_sha256: a686b34b7cd2d0a084b8309d1f0437a5f96cde2b7157c67610b446630e9974b7
+    source_snapshot: U.S. Utility Rate Database (URDB), archived 2025 snapshot
+    source_url: https://apps.openei.org/USURDB/rate/view/60e771195457a3fc068b4568
+    utility_eia_id: '4110'
+    utility_name: Commonwealth Edison Co
+    utility_tariff_url: "https://www.comed.com/SiteCollectionDocuments/Delivery_Service_Charges_InfoSheets.pdf\r\
+      \nhttps://www.comed.com/SiteCollectionDocuments/PurchasedElectricityCharges.pdf"
+  reveal_current_slot: false
+  slot_length_h: 1.0
+  soc_max_frac: 1.0
+  soc_min_frac: 0.1
+  state: IL
+config_hash: 966cf4a2b25bafe5
+format: 4
+is_public: true
+scenario_id: beat26-v6-us-retail-training-b30
+segments:
+  training:
+  - 0
+  - 8760

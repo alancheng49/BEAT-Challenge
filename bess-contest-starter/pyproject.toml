@@ -1,0 +1,61 @@
+# The scoring environment. THIS FILE IS THE PARTICIPANT CONTRACT: the versions
+# here are what scores every submission, what `bess_contest_web/environment.py`
+# publishes on the Rules page and enforces on upload, and what ships inside the
+# downloadable kit. Range pins caused silent drift between what a team tested
+# against and what the sandbox ran -- never loosen these mid-event; bumping any
+# of them is an announced environment change, not routine maintenance.
+[project]
+name = "bess-contest-env"
+version = "0"
+# Must equal the Dockerfile's `FROM python:<v>-slim`; a test enforces it. This is
+# NOT the repository's own floor -- the web service runs 3.14 in production, so
+# the root pyproject.toml keeps its own `requires-python`.
+requires-python = "==3.12.*"
+# What `bess_contest.runner` itself needs to score a strategy. pyarrow is pandas'
+# parquet engine for timeseries.parquet; a strategy should not import it.
+dependencies = ["numpy==2.5.1", "pandas==2.3.3", "PyYAML>=6", "pyarrow>=15"]
+
+# What a SUBMISSION may import. `environment.allowed_imports()` is built from this
+# list, so adding a package here publishes it and permits it in one edit.
+#
+# numpy and pandas are named twice in this file -- once above as what the RUNNER
+# needs, again here as what a SUBMISSION may import. Those are different questions
+# that happen to share an answer, not one pin duplicated by accident: `uv sync
+# --group sandbox` installs [project].dependencies regardless of this group, so the
+# image would carry numpy/pandas even if this list did not name them -- but
+# sandbox_packages() reads only this group, and dropping them from here would
+# silently drop the two packages a strategy is most likely to import from the
+# published, enforced contract while the image kept installing them underneath it.
+[dependency-groups]
+sandbox = [
+    "numpy==2.5.1",
+    "pandas==2.3.3",
+    "scipy==1.18.0",
+    "scikit-learn==1.9.0",
+    "cvxpy==1.9.2",
+    "PuLP==2.9.0",
+    # cvxpy's conic/QP solvers -- pinned so a solver-level behaviour change cannot
+    # alter results between a local run and the sandbox.
+    "osqp==1.1.3",
+    "clarabel==0.11.1",
+    "scs==3.2.11",
+    "joblib==1.5.3",
+    "torch==2.13.0",
+]
+
+# torch does not come from PyPI. The default wheel drags the CUDA stack (~2.5 GB
+# of nvidia deps the sandbox can never use), so it resolves from the CPU-only
+# index instead. `explicit = true` means ONLY torch comes from here.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+# The copy that ships in the starter kit sits beside the participant's own files,
+# not inside a distribution. Without this, `uv sync` tries to build the archive
+# root as a package and fails.
+[tool.uv]
+package = false

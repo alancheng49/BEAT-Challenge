@@ -1,0 +1,764 @@
+config:
+  building_type: RetailStripmall
+  capacity_kwh: 950.0
+  carbon_method: month_hour
+  carbon_profile_id: 770f469131881284d1801a73b3c63c2b445016193ea03543fa291f9dadef87a4
+  carbon_reference_year: 2019
+  carbon_region: ERCO
+  carbon_source: OGE v0.8.0
+  charge_efficiency: 0.95
+  climate_zone: 2A
+  contract_capacity_kw: 0.0
+  discharge_efficiency: 0.95
+  feed_in_price: 0.0
+  floor_area_class: 50k-100k
+  grid_export_limit_kw: 0.0
+  grid_import_limit_kw: 1000000000.0
+  initial_soc_frac: 0.5
+  last_year_retail_bills:
+  - - 1
+    - 74340.768
+    - 287.827
+    - 4112.51
+    - 1672.56
+    - 39.2
+    - 5824.27
+  - - 2
+    - 87536.838
+    - 329.869
+    - 4826.19
+    - 1916.87
+    - 39.2
+    - 6782.26
+  - - 3
+    - 90823.994
+    - 327.719
+    - 5009.92
+    - 1904.37
+    - 39.2
+    - 6953.49
+  - - 4
+    - 76935.594
+    - 329.032
+    - 4249.04
+    - 1912.01
+    - 39.2
+    - 6200.25
+  - - 5
+    - 117263.514
+    - 345.128
+    - 7328.56
+    - 3841.62
+    - 39.2
+    - 11209.38
+  - - 6
+    - 136543.237
+    - 363.745
+    - 8497.18
+    - 4048.84
+    - 39.2
+    - 12585.22
+  - - 7
+    - 140535.444
+    - 369.239
+    - 8734.9
+    - 4110.0
+    - 39.2
+    - 12884.1
+  - - 8
+    - 144205.276
+    - 373.715
+    - 9066.26
+    - 4159.82
+    - 39.2
+    - 13265.28
+  - - 9
+    - 141679.16
+    - 379.748
+    - 8765.48
+    - 4226.98
+    - 39.2
+    - 13031.66
+  - - 10
+    - 113971.823
+    - 344.536
+    - 7131.3
+    - 3835.03
+    - 39.2
+    - 11005.52
+  - - 11
+    - 85301.608
+    - 298.028
+    - 4707.67
+    - 1731.84
+    - 39.2
+    - 6478.71
+  - - 12
+    - 82386.117
+    - 275.593
+    - 4542.84
+    - 1601.47
+    - 39.2
+    - 6183.51
+  latitude_deg: 30
+  longitude_deg: -95
+  power_max_kw: 480.0
+  pv_kwp: 433.0
+  retail_tariff:
+    currency: USD
+    demand_measurement: hourly_max
+    demand_rates: []
+    demand_weekday: []
+    demand_weekend: []
+    effective_end: '2022-08-29'
+    effective_start: '2019-03-01'
+    energy_rates:
+    - 0.054271700000000006
+    - 0.09027170000000001
+    - 0.057211700000000004
+    energy_weekday:
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 2
+      - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 2
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 2
+      - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 2
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 2
+      - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 2
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 2
+      - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 2
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 2
+      - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 2
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 2
+      - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 2
+      - 2
+      - 0
+      - 0
+    energy_weekend:
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    fixed_charge_daily: 0.0
+    fixed_charge_monthly: 39.2
+    flat_demand_rates:
+    - 5.811
+    - 5.811
+    - 5.811
+    - 5.811
+    - 11.131
+    - 11.131
+    - 11.131
+    - 11.131
+    - 11.131
+    - 11.131
+    - 5.811
+    - 5.811
+    rate_label: 5d6589f25457a39b16c68cde
+    rate_name: General Service Time-Of-Day (Secondary)
+    reference_id: us-state-commercial-v3-TX
+    reference_notes:
+    - One published commercial reference per state. The source utility identifies
+      the rate source, not the building supplier or a statewide average.
+    - Use the same frozen archived tables for every bill, including the last-year
+      reference bills. Source effective dates identify the snapshot, not a historical
+      scenario bill year; no inflation adjustment is applied.
+    - Use hourly local-standard-time bins and weekday/weekend schedules, without holiday,
+      daylight-saving or billing-cycle seasonal prorating exceptions.
+    - Demand uses monthly maxima of hourly real-power import, with separately billed
+      flat and TOU components. Contracted-capacity floors, minimum bills, demand ratchets
+      and reactive-power adjustments are outside this declared reference model.
+    - Assume one meter, no exports and no export credit. Encoded source adjustments
+      are retained as frozen values; unencoded taxes, optional riders and later adjustments
+      are outside the reference model.
+    - Original territory, customer-size, voltage, phase and enrollment eligibility
+      are waived for the contest scaled buildings; source-specific assumptions are
+      listed below.
+    - "Frozen Entergy Texas Inc. \u2014 General Service Time-Of-Day (Secondary) structured\
+      \ commercial reference for TX."
+    - Use archived Entergy Texas GS-TOD Secondary as a state reference, not a claim
+      that Houston buildings are served by Entergy. Preserve the archived energy periods,
+      seasonal flat-demand rates and fixed customer charge.
+    - Waive original 5-2500 kW contract range, at-least-one-year enrollment, source
+      territory and metering eligibility.
+    - Apply archived seasonal flat-demand rate to the actual monthly hourly maximum.
+      The source off-peak maximum-demand reduction of 80%, its Contract Power floor,
+      low-power-factor 80%-of-kVA substitution and special facilities agreements are
+      deliberately not modeled.
+    - The source distributed-generation compensation designation is not applied; the
+      benchmark retains PV self-consumption and no export compensation.
+    reference_region: TX
+    source_sha256: 49a1b56af1bf7cfb8ea12ad43c7c8a144ea9ca86766e77270c9d26a8165dc33a
+    source_snapshot: U.S. Utility Rate Database (URDB), archived 2025 snapshot
+    source_url: https://apps.openei.org/USURDB/rate/view/5d6589f25457a39b16c68cde
+    utility_eia_id: '55937'
+    utility_name: Entergy Texas Inc.
+    utility_tariff_url: http://www.entergy-texas.com/content/price/tariffs/eti_gs-tod.pdf
+  reveal_current_slot: false
+  slot_length_h: 1.0
+  soc_max_frac: 1.0
+  soc_min_frac: 0.1
+  state: TX
+config_hash: 5b494fb19ba3cca6
+format: 4
+is_public: true
+scenario_id: beat26-v6-us-retail-training-b43
+segments:
+  training:
+  - 0
+  - 8760

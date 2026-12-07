@@ -1,0 +1,454 @@
+format: 1
+family: beat26-v6-us-retail
+set_id: beat26-v6-us-retail-training
+set_hash: 0f567488c41ff84a
+is_public: true
+buildings:
+- name: b01
+  role: training
+  path: b01
+  config_hash: 2dc92bfd344bdc59
+  labels:
+    building_type: MediumOffice
+    climate_zone: 2B
+- name: b02
+  role: training
+  path: b02
+  config_hash: c278c3becc52f5d4
+  labels:
+    building_type: RetailStandalone
+    climate_zone: 2B
+- name: b03
+  role: training
+  path: b03
+  config_hash: 0fcbab84af5bafc1
+  labels:
+    building_type: SecondarySchool
+    climate_zone: 2B
+- name: b04
+  role: training
+  path: b04
+  config_hash: 562274ff51ff5d24
+  labels:
+    building_type: RetailStripmall
+    climate_zone: 2B
+- name: b05
+  role: training
+  path: b05
+  config_hash: 5f9ffbf6020c307f
+  labels:
+    building_type: Warehouse
+    climate_zone: 2B
+- name: b06
+  role: training
+  path: b06
+  config_hash: 57756b4a762c4b1c
+  labels:
+    building_type: Hospital
+    climate_zone: 3B
+- name: b07
+  role: training
+  path: b07
+  config_hash: 78883d69050bf715
+  labels:
+    building_type: MediumOffice
+    climate_zone: 3B
+- name: b08
+  role: training
+  path: b08
+  config_hash: 6b18f522790e65a4
+  labels:
+    building_type: Hospital
+    climate_zone: 3C
+- name: b09
+  role: training
+  path: b09
+  config_hash: c1648a520a59a0b0
+  labels:
+    building_type: MediumOffice
+    climate_zone: 3C
+- name: b10
+  role: training
+  path: b10
+  config_hash: b432acd524aeb501
+  labels:
+    building_type: SecondarySchool
+    climate_zone: 3C
+- name: b11
+  role: training
+  path: b11
+  config_hash: efd7c4bbb627b8d6
+  labels:
+    building_type: RetailStripmall
+    climate_zone: 3C
+- name: b12
+  role: training
+  path: b12
+  config_hash: bf3cf958c151e79d
+  labels:
+    building_type: FullServiceRestaurant
+    climate_zone: 5B
+- name: b13
+  role: training
+  path: b13
+  config_hash: c08e9e9c54c5deb2
+  labels:
+    building_type: LargeHotel
+    climate_zone: 5B
+- name: b14
+  role: training
+  path: b14
+  config_hash: ca5bfcd55ad909ff
+  labels:
+    building_type: LargeOffice
+    climate_zone: 5B
+- name: b15
+  role: training
+  path: b15
+  config_hash: 0ebc8c9f69ac4b25
+  labels:
+    building_type: MediumOffice
+    climate_zone: 5B
+- name: b16
+  role: training
+  path: b16
+  config_hash: b25823a681c536b4
+  labels:
+    building_type: RetailStandalone
+    climate_zone: 5B
+- name: b17
+  role: training
+  path: b17
+  config_hash: f22d121655d05810
+  labels:
+    building_type: LargeHotel
+    climate_zone: 1A
+- name: b18
+  role: training
+  path: b18
+  config_hash: e6b9e40241748b0c
+  labels:
+    building_type: LargeOffice
+    climate_zone: 1A
+- name: b19
+  role: training
+  path: b19
+  config_hash: b11bf8e49b965879
+  labels:
+    building_type: MediumOffice
+    climate_zone: 1A
+- name: b20
+  role: training
+  path: b20
+  config_hash: f17d75d07ff658e3
+  labels:
+    building_type: PrimarySchool
+    climate_zone: 1A
+- name: b21
+  role: training
+  path: b21
+  config_hash: 7e5238c472d8a919
+  labels:
+    building_type: RetailStripmall
+    climate_zone: 1A
+- name: b22
+  role: training
+  path: b22
+  config_hash: dcb77faf34660f1d
+  labels:
+    building_type: Warehouse
+    climate_zone: 1A
+- name: b23
+  role: training
+  path: b23
+  config_hash: 599e415edfc72ab0
+  labels:
+    building_type: LargeHotel
+    climate_zone: 3A
+- name: b24
+  role: training
+  path: b24
+  config_hash: 43ff3bcf0ce121db
+  labels:
+    building_type: LargeOffice
+    climate_zone: 3A
+- name: b25
+  role: training
+  path: b25
+  config_hash: de5fc851f471355b
+  labels:
+    building_type: MediumOffice
+    climate_zone: 3A
+- name: b26
+  role: training
+  path: b26
+  config_hash: 512d078040f2a89a
+  labels:
+    building_type: PrimarySchool
+    climate_zone: 3A
+- name: b27
+  role: training
+  path: b27
+  config_hash: 6b45d92cba28b90a
+  labels:
+    building_type: Warehouse
+    climate_zone: 3A
+- name: b28
+  role: training
+  path: b28
+  config_hash: af3aea4b3b8d39ff
+  labels:
+    building_type: LargeHotel
+    climate_zone: 5A
+- name: b29
+  role: training
+  path: b29
+  config_hash: 8916f7a34d9d88e0
+  labels:
+    building_type: LargeOffice
+    climate_zone: 5A
+- name: b30
+  role: training
+  path: b30
+  config_hash: 966cf4a2b25bafe5
+  labels:
+    building_type: PrimarySchool
+    climate_zone: 5A
+- name: b31
+  role: training
+  path: b31
+  config_hash: 9a8cc6315f963d9d
+  labels:
+    building_type: RetailStandalone
+    climate_zone: 5A
+- name: b32
+  role: training
+  path: b32
+  config_hash: 7eead28c63b55f8c
+  labels:
+    building_type: RetailStripmall
+    climate_zone: 5A
+- name: b33
+  role: training
+  path: b33
+  config_hash: 94c5d4d87299f025
+  labels:
+    building_type: FullServiceRestaurant
+    climate_zone: 6A
+- name: b34
+  role: training
+  path: b34
+  config_hash: b6e7f3ef7ba7323a
+  labels:
+    building_type: Hospital
+    climate_zone: 6A
+- name: b35
+  role: training
+  path: b35
+  config_hash: 760c3e96ed7f762d
+  labels:
+    building_type: LargeOffice
+    climate_zone: 6A
+- name: b36
+  role: training
+  path: b36
+  config_hash: 83c6ba0aa11fcbfd
+  labels:
+    building_type: Outpatient
+    climate_zone: 6A
+- name: b37
+  role: training
+  path: b37
+  config_hash: c8a55bcebcb61a2b
+  labels:
+    building_type: PrimarySchool
+    climate_zone: 6A
+- name: b38
+  role: training
+  path: b38
+  config_hash: 17f950c0364248bb
+  labels:
+    building_type: Warehouse
+    climate_zone: 6A
+- name: b39
+  role: training
+  path: b39
+  config_hash: 6093ef0c05b0d67d
+  labels:
+    building_type: FullServiceRestaurant
+    climate_zone: 2A
+- name: b40
+  role: training
+  path: b40
+  config_hash: c500b5725e0a72e3
+  labels:
+    building_type: LargeHotel
+    climate_zone: 2A
+- name: b41
+  role: training
+  path: b41
+  config_hash: 269f376ce7ee9111
+  labels:
+    building_type: Outpatient
+    climate_zone: 2A
+- name: b42
+  role: training
+  path: b42
+  config_hash: 5d865f3416013e6d
+  labels:
+    building_type: RetailStandalone
+    climate_zone: 2A
+- name: b43
+  role: training
+  path: b43
+  config_hash: 5b494fb19ba3cca6
+  labels:
+    building_type: RetailStripmall
+    climate_zone: 2A
+- name: b44
+  role: training
+  path: b44
+  config_hash: 614de2df86bbf9fb
+  labels:
+    building_type: RetailStandalone
+    climate_zone: 7A
+- name: b45
+  role: training
+  path: b45
+  config_hash: 7faadcc460487aef
+  labels:
+    building_type: SecondarySchool
+    climate_zone: 7A
+- name: b46
+  role: training
+  path: b46
+  config_hash: a1f55a52b94ea891
+  labels:
+    building_type: LargeOffice
+    climate_zone: 7A
+- name: b47
+  role: training
+  path: b47
+  config_hash: f2d0471745ded625
+  labels:
+    building_type: Outpatient
+    climate_zone: 7A
+- name: b48
+  role: training
+  path: b48
+  config_hash: be80f95294f88aee
+  labels:
+    building_type: Warehouse
+    climate_zone: 7A
+- name: b49
+  role: training
+  path: b49
+  config_hash: 0b290a314bc62af7
+  labels:
+    building_type: LargeHotel
+    climate_zone: 3B
+- name: b50
+  role: training
+  path: b50
+  config_hash: 5e99ad11c4f8c880
+  labels:
+    building_type: Outpatient
+    climate_zone: 3B
+- name: b51
+  role: training
+  path: b51
+  config_hash: 0202c6ae55c16bfe
+  labels:
+    building_type: SecondarySchool
+    climate_zone: 3B
+- name: b52
+  role: training
+  path: b52
+  config_hash: 32f234dff4990d3c
+  labels:
+    building_type: Warehouse
+    climate_zone: 3B
+- name: b53
+  role: training
+  path: b53
+  config_hash: 6702281c817cf50c
+  labels:
+    building_type: FullServiceRestaurant
+    climate_zone: 4A
+- name: b54
+  role: training
+  path: b54
+  config_hash: f4216f64bd2b88a3
+  labels:
+    building_type: Hospital
+    climate_zone: 4A
+- name: b55
+  role: training
+  path: b55
+  config_hash: 61949d0239131e99
+  labels:
+    building_type: RetailStandalone
+    climate_zone: 4A
+- name: b56
+  role: training
+  path: b56
+  config_hash: a6f5b96606e1f4d2
+  labels:
+    building_type: SecondarySchool
+    climate_zone: 4A
+- name: b57
+  role: training
+  path: b57
+  config_hash: 8d234921d20f2d29
+  labels:
+    building_type: Outpatient
+    climate_zone: 4A
+- name: b58
+  role: training
+  path: b58
+  config_hash: 698480c53321d2e2
+  labels:
+    building_type: PrimarySchool
+    climate_zone: 4A
+- name: b59
+  role: training
+  path: b59
+  config_hash: 7b776a04c0589d05
+  labels:
+    building_type: FullServiceRestaurant
+    climate_zone: 4C
+- name: b60
+  role: training
+  path: b60
+  config_hash: 918e809ff92dd7fb
+  labels:
+    building_type: Hospital
+    climate_zone: 4C
+- name: b61
+  role: training
+  path: b61
+  config_hash: 44a9f5f3470027fb
+  labels:
+    building_type: Outpatient
+    climate_zone: 4C
+- name: b62
+  role: training
+  path: b62
+  config_hash: 2291cec5d072586d
+  labels:
+    building_type: PrimarySchool
+    climate_zone: 4C
+- name: b63
+  role: training
+  path: b63
+  config_hash: ac26780a8f943814
+  labels:
+    building_type: SecondarySchool
+    climate_zone: 4C
+- name: b64
+  role: training
+  path: b64
+  config_hash: 1f1f1c44b9b9fb06
+  labels:
+    building_type: RetailStripmall
+    climate_zone: 4C

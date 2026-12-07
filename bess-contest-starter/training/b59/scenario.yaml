@@ -1,0 +1,768 @@
+config:
+  building_type: FullServiceRestaurant
+  capacity_kwh: 550.0
+  carbon_method: month_hour
+  carbon_profile_id: e748d8be10597990f2226c6b331bb442933f437fc01e965f61e7bca62d670f3d
+  carbon_reference_year: 2019
+  carbon_region: PSEI
+  carbon_source: OGE v0.8.0
+  charge_efficiency: 0.95
+  climate_zone: 4C
+  contract_capacity_kw: 0.0
+  discharge_efficiency: 0.95
+  feed_in_price: 0.0
+  floor_area_class: <25k
+  grid_export_limit_kw: 0.0
+  grid_import_limit_kw: 1000000000.0
+  initial_soc_frac: 0.5
+  last_year_retail_bills:
+  - - 1
+    - 163648.61
+    - 390.584
+    - 10989.33
+    - 3679.3
+    - 52.3
+    - 14720.94
+  - - 2
+    - 160820.3
+    - 430.482
+    - 10799.4
+    - 4055.14
+    - 52.3
+    - 14906.85
+  - - 3
+    - 142179.883
+    - 345.205
+    - 9547.66
+    - 3251.83
+    - 52.3
+    - 12851.8
+  - - 4
+    - 105745.929
+    - 325.954
+    - 7101.05
+    - 2050.25
+    - 52.3
+    - 9203.6
+  - - 5
+    - 63640.13
+    - 205.995
+    - 4273.56
+    - 1295.71
+    - 52.3
+    - 5621.57
+  - - 6
+    - 62158.208
+    - 186.189
+    - 4174.05
+    - 1171.13
+    - 52.3
+    - 5397.47
+  - - 7
+    - 69473.441
+    - 194.275
+    - 4665.28
+    - 1221.99
+    - 52.3
+    - 5939.57
+  - - 8
+    - 73388.344
+    - 191.663
+    - 4928.17
+    - 1205.56
+    - 52.3
+    - 6186.03
+  - - 9
+    - 72943.746
+    - 207.212
+    - 4898.32
+    - 1303.36
+    - 52.3
+    - 6253.98
+  - - 10
+    - 108106.118
+    - 267.729
+    - 7259.54
+    - 2522.01
+    - 52.3
+    - 9833.85
+  - - 11
+    - 138546.633
+    - 344.908
+    - 9303.68
+    - 3249.04
+    - 52.3
+    - 12605.02
+  - - 12
+    - 168809.68
+    - 406.509
+    - 11335.91
+    - 3829.32
+    - 52.3
+    - 15217.52
+  latitude_deg: 47
+  longitude_deg: -122
+  power_max_kw: 280.0
+  pv_kwp: 105.0
+  retail_tariff:
+    currency: USD
+    demand_measurement: hourly_max
+    demand_rates: []
+    demand_weekday: []
+    demand_weekend: []
+    effective_end: '2022-04-30'
+    effective_start: '2019-05-01'
+    energy_rates:
+    - 0.067152
+    - 0.067152
+    energy_weekday:
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    energy_weekend:
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    fixed_charge_daily: 0.0
+    fixed_charge_monthly: 52.3
+    flat_demand_rates:
+    - 9.42
+    - 9.42
+    - 9.42
+    - 6.29
+    - 6.29
+    - 6.29
+    - 6.29
+    - 6.29
+    - 6.29
+    - 9.42
+    - 9.42
+    - 9.42
+    rate_label: 5d13e2a25457a3ff7ade8450
+    rate_name: 25 (Small Demand General Service)
+    reference_id: us-state-commercial-v3-WA
+    reference_notes:
+    - One published commercial reference per state. The source utility identifies
+      the rate source, not the building supplier or a statewide average.
+    - Use the same frozen archived tables for every bill, including the last-year
+      reference bills. Source effective dates identify the snapshot, not a historical
+      scenario bill year; no inflation adjustment is applied.
+    - Use hourly local-standard-time bins and weekday/weekend schedules, without holiday,
+      daylight-saving or billing-cycle seasonal prorating exceptions.
+    - Demand uses monthly maxima of hourly real-power import, with separately billed
+      flat and TOU components. Contracted-capacity floors, minimum bills, demand ratchets
+      and reactive-power adjustments are outside this declared reference model.
+    - Assume one meter, no exports and no export credit. Encoded source adjustments
+      are retained as frozen values; unencoded taxes, optional riders and later adjustments
+      are outside the reference model.
+    - Original territory, customer-size, voltage, phase and enrollment eligibility
+      are waived for the contest scaled buildings; source-specific assumptions are
+      listed below.
+    - "Frozen Puget Sound Energy Inc \u2014 25 (Small Demand General Service) structured\
+      \ commercial reference for WA."
+    - 'Use PSE Schedule 25: flat energy, a seasonal monthly demand charge and the
+      monthly basic charge. It replaces the earlier Schedule 24 reference, whose source
+      limit of 50 kW is far below every contest building.'
+    - 'Bill block rates at the top block: demand at the over-50-kW rate on the whole
+      monthly maximum, and energy at the over-20,000-kWh rate on every kWh. No contest
+      building''s own monthly maximum is under 50 kW, so for demand this shifts each
+      bill by a constant; a battery that pulled a small building''s maximum under
+      50 kW would be credited for kW the source does not charge. Two of the ten Washington
+      buildings import under 20,000 kWh in five months each, and in those months the
+      reference energy bill is lower than the source blocks would give.'
+    - Exclude the reactive-power charge. Waive the original 50-350 kW size range,
+      phase/voltage and actual PSE territory eligibility; this state group also covers
+      sampled Seattle City Light areas.
+    - The cached URDB entry lacks expert approval. Freeze all encoded rider values
+      rather than later updates.
+    reference_region: WA
+    source_sha256: 2da70fb201729f53733e1369b6186b87e9448384e765255832c230b5a3319204
+    source_snapshot: U.S. Utility Rate Database (URDB), archived 2025 snapshot
+    source_url: https://apps.openei.org/USURDB/rate/view/5d13e2a25457a3ff7ade8450
+    utility_eia_id: '15500'
+    utility_name: Puget Sound Energy Inc
+    utility_tariff_url: "http://pse.com/aboutpse/Rates/Documents/elec_sch_025.pdf\r\
+      \nhttp://pse.com/aboutpse/Rates/Documents/summ_elec_prices_2017_01_30.pdf"
+  reveal_current_slot: false
+  slot_length_h: 1.0
+  soc_max_frac: 1.0
+  soc_min_frac: 0.1
+  state: WA
+config_hash: 7b776a04c0589d05
+format: 4
+is_public: true
+scenario_id: beat26-v6-us-retail-training-b59
+segments:
+  training:
+  - 0
+  - 8760
