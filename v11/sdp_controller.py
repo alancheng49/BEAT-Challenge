@@ -64,7 +64,9 @@ class SDPConfig:
     smooth_w: float = 0.015
     tvl: float = 0.90
     z_iters: int = 6                 # Golden-section iterations when z* > sofar
-    # Forecast blend params (match v10/v11)
+    # Forecast blend & speed params
+    med_stride: int = 6              # Refresh h>=1 multi-step horizon every 6h (h=0 always live every 1h!)
+    ns_short: int = 1                # Recompute h=0..ns_short-1 on non-stride hours (1 = live h=0 only!)
     online_res_w: float = 0.45
     online_fut_w: float = 0.25
     w_pers: float = 0.65
@@ -291,7 +293,11 @@ class BellmanSDPStrategy:
         raw_j = gi + d_steps[None, :]
         self.feas_mask = (raw_j >= 0) & (raw_j < G)
         self.J_idx = np.clip(raw_j, 0, G - 1)
+        self.J_idx_ext = np.where(self.feas_mask, raw_j, G).astype(np.intp)
         self.infeas_pen = np.where(self.feas_mask, 0.0, 1e18)
+        self._qbuf = np.empty((G, self.nA), dtype=np.float64)
+        self._V_ext = np.empty(G + 1, dtype=np.float64)
+        self._V_ext[G] = 1e18
 
         alpha = self.scfg.alpha_stby_pv if self.pv_kwp > 0 else self.scfg.alpha_stby_nopv
         s_tgt = self.smin + alpha * self.span
@@ -338,18 +344,82 @@ class BellmanSDPStrategy:
             out[md2] = np.maximum(0.0, fp(W, "h2V_", XV_sub[md2]) * K)
         return out
 
+    def _pred_n0L_pair(self, XL0: np.ndarray):
+        W, fp = self.W, self._fast_predict
+        if "_GRP_N0L" in W:
+            # Fused 1-pass depth-6 tree walk + MLP terms (bitwise exact!)
+            present, F1, TH1, VAL1, B_in, B_lf, nin, tot_T, cuts, bps = W["_GRP_N0L"]
+            x0 = XL0[0]
+            idx = np.zeros(tot_T, dtype=np.int32)
+            pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+            pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+            pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+            pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+            pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+            pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+            vals = VAL1[B_lf + (idx - nin)]
+            p0 = float(vals[cuts[0] : cuts[1]].sum(dtype=np.float64)) + bps[0]
+            s0 = float(vals[cuts[1] : cuts[2]].sum(dtype=np.float64)) + bps[1]
+            # Add smooth MLP member if present
+            for key_i, base in ((0, "n0Lp"), (1, "n0Ls")):
+                pM = base + "M_"
+                if (pM + "NL") in W and (base + "wm") in W:
+                    wm = float(W[base + "wm"][0])
+                    if wm > 0.0:
+                        h = np.clip((XL0 - W[pM + "MU"]) * W[pM + "INVSD"], -8.0, 8.0)
+                        nl = int(W[pM + "NL"][0])
+                        for li in range(nl - 1):
+                            h = np.maximum(0.0, h @ W[f"{pM}W{li}"] + W[f"{pM}B{li}"])
+                        mv = float((h @ W[f"{pM}W{nl - 1}"] + W[f"{pM}B{nl - 1}"]).flat[0])
+                        if key_i == 0:
+                            p0 += wm * mv
+                        else:
+                            s0 += wm * mv
+            return p0, s0
+        return float(fp(W, "n0Lp_", XL0)[0]), float(fp(W, "n0Ls_", XL0)[0])
+
+    def _pred_q0_all(self, XQ0: np.ndarray, S: float, K: float, use_spv: bool):
+        W, fp = self.W, self._fast_predict
+        if "_GRP_Q0" in W:
+            present, F1, TH1, VAL1, B_in, B_lf, nin, tot_T, cuts, bps = W["_GRP_Q0"]
+            x0 = XQ0[0]
+            idx = np.zeros(tot_T, dtype=np.int32)
+            pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+            pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+            pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+            pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+            pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+            pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+            vals = VAL1[B_lf + (idx - nin)]
+            r = {h: float(vals[cuts[i] : cuts[i + 1]].sum(dtype=np.float64)) + bps[i] for i, h in enumerate(present)}
+            u85_0 = max(0.0, r["q0N85_"] * S)
+            u95_0 = max(0.0, r["q0N95_"] * S)
+            u98_0 = max(0.0, r["q0N98_"] * S)
+            u15_0 = r["q0N15_"] * S if "q0N15_" in r else -u85_0
+            vd05 = max(0.0, r["q0V05_"] * K) if (use_spv and "q0V05_" in r) else -1.0
+            vd15 = max(0.0, r["q0V15_"] * K) if (use_spv and "q0V15_" in r) else -1.0
+            return u85_0, u95_0, u98_0, u15_0, vd05, vd15
+        u85_0 = max(0.0, float(fp(W, "q0N85_", XQ0)[0]) * S)
+        u95_0 = max(0.0, float(fp(W, "q0N95_", XQ0)[0]) * S)
+        u98_0 = max(0.0, float(fp(W, "q0N98_", XQ0)[0]) * S)
+        u15_0 = float(fp(W, "q0N15_", XQ0)[0]) * S if self.has_qN15 else -u85_0
+        vd05 = max(0.0, float(fp(W, "q0V05_", XQ0)[0]) * K) if (self.has_qV05 and use_spv) else -1.0
+        vd15 = max(0.0, float(fp(W, "q0V15_", XQ0)[0]) * K) if (self.has_qV15 and use_spv) else -1.0
+        return u85_0, u95_0, u98_0, u15_0, vd05, vd15
+
     def _forecast_live(self, t: int, M: int, obs, force_spv: bool = False):
         st, W, fp, scfg = self.st, self.W, self._fast_predict, self.scfg
         S, K = st.S, st.K
 
-        need_med = (self._med_N is None) or (t - self._med_t >= 4) or (t + M > self._med_t + len(self._med_N))
+        need_med = (self._med_N is None) or (t - self._med_t >= scfg.med_stride) or (t + M > self._med_t + len(self._med_N))
         if need_med:
-            Hc = min(M + 4, self.N - t)
+            Hc = min(M + scfg.med_stride, self.N - t)
             hs = np.arange(Hc, dtype=np.int32)
             XL, XV, base_L, prof_L, clr_V, std_V, kt1, ktd, ktm3, ex = st.build_features(t, hs)
             Lh = np.empty(Hc, dtype=np.float64)
-            l0_p = float(fp(W, "n0Lp_", XL[:1])[0]) * S + float(base_L[0])
-            l0_s = float(fp(W, "n0Ls_", XL[:1])[0]) * S + float(prof_L[0])
+            p_raw, s_raw = self._pred_n0L_pair(XL[:1])
+            l0_p = p_raw * S + float(base_L[0])
+            l0_s = s_raw * S + float(prof_L[0])
             l0_raw = max(0.0, scfg.w_pers * l0_p + (1.0 - scfg.w_pers) * l0_s)
             st.fc0_L_glob[t] = l0_raw
             ana_eL = ex[6]
@@ -368,13 +438,8 @@ class BellmanSDPStrategy:
                     Vh[1:] = self._pred_pv_fut(hs[1:], XV[1:], elev[1:], K)
             Nh = Lh - Vh
             XQ, _, p95_h = st.build_tail_features(t, hs, Nh, Lh, Vh, prof_L, clr_V, std_V, kt1, ktd, ktm3, ex)
-            u85_0 = max(0.0, float(fp(W, "q0N85_", XQ[:1])[0]) * S)
-            u95_0 = max(0.0, float(fp(W, "q0N95_", XQ[:1])[0]) * S)
-            u98_0 = max(0.0, float(fp(W, "q0N98_", XQ[:1])[0]) * S)
-            u15_0 = float(fp(W, "q0N15_", XQ[:1])[0]) * S if self.has_qN15 else -u85_0
             use_spv = (force_spv or (scfg.use_split_pv_q and scfg.split_pv_p > 0.0)) and Vh[0] > 0.03 * S
-            vdrop05 = max(0.0, float(fp(W, "q0V05_", XQ[:1])[0]) * K) if (self.has_qV05 and use_spv) else -1.0
-            vdrop15 = max(0.0, float(fp(W, "q0V15_", XQ[:1])[0]) * K) if (self.has_qV15 and use_spv) else -1.0
+            u85_0, u95_0, u98_0, u15_0, vdrop05, vdrop15 = self._pred_q0_all(XQ[:1], S, K, use_spv)
             u95 = np.zeros(Hc, dtype=np.float64)
             u95[0] = u95_0
             if Hc > 1:
@@ -388,7 +453,7 @@ class BellmanSDPStrategy:
             clr0, stdV0, p95_0 = float(clr_V[0]), float(std_V[0]), float(p95_h[0])
         else:
             shift = t - self._med_t
-            ns = min(4, M)
+            ns = min(max(1, scfg.ns_short), M)
             hs = np.arange(ns, dtype=np.int32)
             XL, XV, base_L, prof_L, clr_V, std_V, kt1, ktd, ktm3, ex = st.build_features(t, hs)
             Nh_use = np.empty(M, dtype=np.float64)
@@ -397,8 +462,9 @@ class BellmanSDPStrategy:
                 Nh_use[ns:M] = self._med_N[shift + ns : shift + M]
                 u95_use[ns:M] = self._med_u95[shift + ns : shift + M]
             Lh = np.empty(ns, dtype=np.float64)
-            l0_p = float(fp(W, "n0Lp_", XL[:1])[0]) * S + float(base_L[0])
-            l0_s = float(fp(W, "n0Ls_", XL[:1])[0]) * S + float(prof_L[0])
+            p_raw, s_raw = self._pred_n0L_pair(XL[:1])
+            l0_p = p_raw * S + float(base_L[0])
+            l0_s = s_raw * S + float(prof_L[0])
             l0_raw = max(0.0, scfg.w_pers * l0_p + (1.0 - scfg.w_pers) * l0_s)
             st.fc0_L_glob[t] = l0_raw
             ana_eL = ex[6]
@@ -417,13 +483,8 @@ class BellmanSDPStrategy:
                     Vh[1:] = self._pred_pv_fut(hs[1:], XV[1:], elev[1:], K)
             Nh_use[:ns] = Lh - Vh
             XQ, _, p95_h = st.build_tail_features(t, hs, Nh_use[:ns], Lh, Vh, prof_L, clr_V, std_V, kt1, ktd, ktm3, ex)
-            u85_0 = max(0.0, float(fp(W, "q0N85_", XQ[:1])[0]) * S)
-            u95_0 = max(0.0, float(fp(W, "q0N95_", XQ[:1])[0]) * S)
-            u98_0 = max(0.0, float(fp(W, "q0N98_", XQ[:1])[0]) * S)
-            u15_0 = float(fp(W, "q0N15_", XQ[:1])[0]) * S if self.has_qN15 else -u85_0
             use_spv = (force_spv or (scfg.use_split_pv_q and scfg.split_pv_p > 0.0)) and Vh[0] > 0.03 * S
-            vdrop05 = max(0.0, float(fp(W, "q0V05_", XQ[:1])[0]) * K) if (self.has_qV05 and use_spv) else -1.0
-            vdrop15 = max(0.0, float(fp(W, "q0V15_", XQ[:1])[0]) * K) if (self.has_qV15 and use_spv) else -1.0
+            u85_0, u95_0, u98_0, u15_0, vdrop05, vdrop15 = self._pred_q0_all(XQ[:1], S, K, use_spv)
             u95_use[0] = u95_0
             if ns > 1:
                 u95_use[1:ns] = np.maximum(0.0, fp(W, "qhN95_", XQ[1:]) * S)
@@ -542,19 +603,32 @@ class BellmanSDPStrategy:
                     exc = np.maximum(0.0, fut_g_base[h_idx] - z_vec[j])
                     stage_C[h_idx] += (beta_f * cr[j]) * (exc @ wf)
 
-            J_idx = self.J_idx
-            infeas = self.infeas_pen
+            G = self.G
+            V_ext = self._V_ext
+            V_ext[:G] = V_term
+            J_ext = self.J_idx_ext
+            qbuf = self._qbuf
             if need_policy:
-                pol_a = np.empty((M - 1, self.G), dtype=np.int32)
-                ga = np.arange(self.G)
+                pol_a = np.empty((M - 1, G), dtype=np.int32)
+                ga = np.arange(G)
+                v_take = V_ext.take
+                q_argmin = qbuf.argmin
                 for hi in range(M - 2, -1, -1):
-                    qmat = stage_C[hi][None, :] + V_next[J_idx] + infeas
-                    bi = np.argmin(qmat, axis=1)
+                    v_take(J_ext, out=qbuf)
+                    qbuf += stage_C[hi]
+                    bi = q_argmin(axis=1)
                     pol_a[hi] = bi
-                    V_next = qmat[ga, bi] - hold_bonus
+                    V_ext[:G] = qbuf[ga, bi] - hold_bonus
             else:
+                v_take = V_ext.take
+                q_min = qbuf.min
+                v_head = V_ext[:G]
                 for hi in range(M - 2, -1, -1):
-                    V_next = np.min(stage_C[hi][None, :] + V_next[J_idx] + infeas, axis=1) - hold_bonus
+                    v_take(J_ext, out=qbuf)
+                    qbuf += stage_C[hi]
+                    q_min(axis=1, out=v_head)
+                    v_head -= hold_bonus
+            V_next = V_ext[:G]
 
         V1_mat = np.interp(s1_mat, self.s_grid, V_next)
         if K > 0:

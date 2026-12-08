@@ -17,11 +17,14 @@ Usage:
 """
 from __future__ import annotations
 
+import os
+for _ek in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_ek, "1")
+
 import argparse
 import dataclasses
 import importlib.util
 import json
-import os
 import shutil
 import sys
 import time
@@ -109,7 +112,32 @@ def make_strategy(config):
     return header + feat_body + "\n\n" + sdp_body + footer
 
 
-def verify_submission(out_dir: str):
+def _verify_one_worker(args):
+    strat_path, w_path, label, bname, mode = args
+    os.environ["BEAT_WEIGHTS"] = w_path
+    spec = importlib.util.spec_from_file_location(f"sub_v11_test_{label}", strat_path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    sc = loader.load_scenario(os.path.join(TRAINING_DIR, bname))
+    if mode == "no_weather":
+        sc = dataclasses.replace(sc, temp_c=None, ghi_wm2=None)
+    elif mode == "zero_pv":
+        sc = dataclasses.replace(sc, pv_kw=tuple(0.0 for _ in sc.pv_kw), config=dataclasses.replace(sc.config, pv_kwp=0.0))
+    elif mode == "no_bills":
+        sc = dataclasses.replace(sc, config=dataclasses.replace(sc.config, last_year_retail_bills=()))
+    nb = scoring.baseline_no_bess(sc)
+    t0 = time.perf_counter()
+    res = sim.run(mod.Strategy, sc)
+    ws = time.perf_counter() - t0
+    if not res.ok or res.trace is None:
+        return label, False, 0.0, ws, 0.0, 0.0, str(res.failure_reason)
+    s = scoring.with_savings(scoring.score_trace(res.trace, sc.config), nb.total_bill)
+    ms = np.asarray(res.trace.act_seconds) * 1000.0
+    return label, True, float(s.savings_pct), float(ws), float(ms.mean()), float(np.percentile(ms, 95)), ""
+
+
+def verify_submission(out_dir: str, workers: int = 6):
+    from concurrent.futures import ProcessPoolExecutor
     strat_path = os.path.join(out_dir, "my_strategy.py")
     w_path = os.path.join(out_dir, "weights.npz")
     sz_mb = os.path.getsize(w_path) / (1024.0 * 1024.0)
@@ -118,34 +146,18 @@ def verify_submission(out_dir: str):
     with np.load(w_path, allow_pickle=False) as d:
         print(f"[verify] allow_pickle=False load OK ({len(d.files)} arrays)", flush=True)
 
-    os.environ["BEAT_WEIGHTS"] = w_path
-    spec = importlib.util.spec_from_file_location("sub_v11_test", strat_path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-
-    # 1. Standard buildings + determinism + timing
-    for b in ["b19", "b31", "b58"]:
-        sc = loader.load_scenario(os.path.join(TRAINING_DIR, b))
-        nb = scoring.baseline_no_bess(sc)
-        t0 = time.perf_counter()
-        res = sim.run(mod.Strategy, sc)
-        ws = time.perf_counter() - t0
-        assert res.ok and res.trace is not None, f"{b} FAILED: {res.failure_reason}"
-        s = scoring.with_savings(scoring.score_trace(res.trace, sc.config), nb.total_bill)
-        ms = np.asarray(res.trace.act_seconds) * 1000.0
-        print(f"[verify] {b}: savings={s.savings_pct:.2f}% | wall={ws:.1f}s | act={ms.mean():.2f}ms (p95={np.percentile(ms,95):.2f}ms)", flush=True)
-
-    # 2. Edge-case stress tests (no weather, zero PV, no bills) on full valid retail Config
-    sc0 = loader.load_scenario(os.path.join(TRAINING_DIR, "b19"))
-    edge_cases = [
-        ("no_weather", dataclasses.replace(sc0, temp_c=None, ghi_wm2=None)),
-        ("zero_pv", dataclasses.replace(sc0, pv_kw=tuple(0.0 for _ in sc0.pv_kw), config=dataclasses.replace(sc0.config, pv_kwp=0.0))),
-        ("no_bills", dataclasses.replace(sc0, config=dataclasses.replace(sc0.config, last_year_retail_bills=()))),
+    tasks = [
+        (strat_path, w_path, "b19", "b19", "std"),
+        (strat_path, w_path, "b31", "b31", "std"),
+        (strat_path, w_path, "b58", "b58", "std"),
+        (strat_path, w_path, "edge_no_weather", "b19", "no_weather"),
+        (strat_path, w_path, "edge_zero_pv", "b19", "zero_pv"),
+        (strat_path, w_path, "edge_no_bills", "b19", "no_bills"),
     ]
-    for ename, esc in edge_cases:
-        r = sim.run(mod.Strategy, esc)
-        assert r.ok, f"Edge case {ename} FAILED: {r.failure_reason}"
-        print(f"[verify] edge case '{ename}' PASSED!", flush=True)
+    with ProcessPoolExecutor(max_workers=min(workers, len(tasks))) as pool:
+        for label, ok, sav, ws, ms_m, ms_p95, err in pool.map(_verify_one_worker, tasks):
+            assert ok, f"Verify '{label}' FAILED: {err}"
+            print(f"[verify] {label:16s}: PASSED | sav={sav:6.2f}% | wall={ws:4.1f}s | act={ms_m:.2f}ms (p95={ms_p95:.2f}ms)", flush=True)
 
 
 def main():
@@ -153,6 +165,12 @@ def main():
     ap.add_argument("--weights", required=True, help="Path to trained full-64 weights_v11_full.npz")
     ap.add_argument("--config-json", default=None, help="Path to best_sdp_cfg.json")
     ap.add_argument("--out-dir", default=os.path.join(REPO_DIR, "outputs", "submission_v11"))
+    ap.add_argument("--override-g", type=int, default=0)
+    ap.add_argument("--override-h", type=int, default=0)
+    ap.add_argument("--override-ns-short", type=int, default=0)
+    ap.add_argument("--override-med-stride", type=int, default=0)
+    ap.add_argument("--override-z-iters", type=int, default=0)
+    ap.add_argument("--override-a0n", type=int, default=0)
     ap.add_argument("--skip-verify", action="store_true")
     args = ap.parse_args()
 
@@ -162,6 +180,18 @@ def main():
     if args.config_json and os.path.exists(args.config_json):
         raw = json.load(open(args.config_json))
         cfg_dict.update({k: v for k, v in raw.items() if k in valid_keys})
+    if args.override_g > 0:
+        cfg_dict["G"] = args.override_g
+    if args.override_h > 0:
+        cfg_dict["H"] = args.override_h
+    if args.override_ns_short > 0:
+        cfg_dict["ns_short"] = args.override_ns_short
+    if args.override_med_stride > 0:
+        cfg_dict["med_stride"] = args.override_med_stride
+    if args.override_z_iters > 0:
+        cfg_dict["z_iters"] = args.override_z_iters
+    if args.override_a0n > 0:
+        cfg_dict["A0_n"] = args.override_a0n
 
     src = build_standalone_sdp_strategy(cfg_dict, use_v11_features=True)
     strat_out = os.path.join(args.out_dir, "my_strategy.py")

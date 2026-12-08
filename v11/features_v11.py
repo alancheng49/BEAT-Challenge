@@ -210,7 +210,58 @@ def prepare_fast_trees(W: dict) -> dict:
         out[p + "T"] = T
         out[p + "nin"] = nin
         out[p + "D"] = depth
+
+    # Build fused multi-head tree groups for 1-pass evaluation of heads sharing identical X[:1]!
+    def _build_group(gname: str, heads: tuple[str, ...]):
+        present = [h for h in heads if (h + "F1") in out and out[h + "D"] == 6]
+        if len(present) < 2:
+            return
+        F_l, TH_l, VAL_l, cuts, bps = [], [], [], [0], []
+        nin = out[present[0] + "nin"]
+        nleaf = 1 << 6
+        tot_T = 0
+        for h in present:
+            T_h = out[h + "T"]
+            F_l.append(out[h + "F1"])
+            TH_l.append(out[h + "TH1"])
+            VAL_l.append(out[h + "VAL1"])
+            tot_T += T_h
+            cuts.append(tot_T)
+            bps.append(out[h + "bp_f"])
+        out[gname] = (
+            present,
+            np.ascontiguousarray(np.concatenate(F_l), dtype=np.int32),
+            np.ascontiguousarray(np.concatenate(TH_l), dtype=np.float32),
+            np.ascontiguousarray(np.concatenate(VAL_l), dtype=np.float32),
+            np.arange(tot_T, dtype=np.int32) * nin,
+            np.arange(tot_T, dtype=np.int32) * nleaf,
+            nin,
+            tot_T,
+            cuts,
+            bps,
+        )
+
+    _build_group("_GRP_N0L", ("n0Lp_", "n0Ls_"))
+    _build_group("_GRP_Q0", ("q0N85_", "q0N95_", "q0N98_", "q0N15_", "q0V05_", "q0V15_"))
     return out
+
+
+def fast_predict_group_1(W: dict, gname: str, x0: np.ndarray) -> dict[str, float]:
+    """Evaluate an entire group of depth-6 tree heads on a single feature vector x0 in ONE pass!"""
+    present, F1, TH1, VAL1, B_in, B_lf, nin, tot_T, cuts, bps = W[gname]
+    idx = np.zeros(tot_T, dtype=np.int32)
+    # Unrolled depth=6 traversal (zero loop overhead, 1 pass over all heads!)
+    pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+    pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+    pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+    pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+    pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+    pos = B_in + idx; idx = (idx << 1) + 1 + (x0[F1[pos]] > TH1[pos])
+    vals = VAL1[B_lf + (idx - nin)]
+    res = {}
+    for i, h in enumerate(present):
+        res[h] = float(vals[cuts[i] : cuts[i + 1]].sum(dtype=np.float64)) + bps[i]
+    return res
 
 
 def fast_predict1(W: dict, prefix: str, X: np.ndarray) -> np.ndarray:
