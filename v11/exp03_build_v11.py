@@ -157,9 +157,11 @@ def main():
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
+    valid_keys = {f.name for f in dataclasses.fields(SDPConfig)}
     cfg_dict = dataclasses.asdict(SDPConfig())
     if args.config_json and os.path.exists(args.config_json):
-        cfg_dict.update(json.load(open(args.config_json)))
+        raw = json.load(open(args.config_json))
+        cfg_dict.update({k: v for k, v in raw.items() if k in valid_keys})
 
     src = build_standalone_sdp_strategy(cfg_dict, use_v11_features=True)
     strat_out = os.path.join(args.out_dir, "my_strategy.py")

@@ -533,6 +533,7 @@ def main():
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 4) - 1))
     ap.add_argument("--no-dst", action="store_true")
     ap.add_argument("--no-gpu", action="store_true")
+    ap.add_argument("--overwrite", action="store_true", help="Retrain even if output .npz already exists")
     args = ap.parse_args()
 
     use_dst = not args.no_dst
@@ -546,27 +547,28 @@ def main():
     tr_south = [b for b in bnames if scenarios_by_name[b].config.retail_tariff.reference_region in south_states]
     prefix = "weights_v11" if use_dst else "weights_v11_nodst"
 
+    def _maybe_train(split_name, tr_b, va_b, out_p):
+        if (not args.overwrite) and os.path.exists(out_p):
+            print(f"[skip] {out_p} already exists (pass --overwrite to retrain)", flush=True)
+            return None
+        return train_one_split(split_name, tr_b, va_b, scenarios_by_name, pool, out_p, use_dst, use_gpu)
+
     print(f"=== BEAT v11 Trainer | mode={args.mode} | dst={use_dst} | gpu={use_gpu} | workers={args.workers} ===", flush=True)
     with Pool(args.workers) as pool:
         if args.mode in ("fold0", "both"):
             val_b = folds[0]
             tr_b = [b for b in bnames if b not in set(val_b)]
-            train_one_split("fold0", tr_b, val_b, scenarios_by_name, pool, os.path.join(args.out_dir, f"{prefix}_fold0.npz"), use_dst, use_gpu)
+            _maybe_train("fold0", tr_b, val_b, os.path.join(args.out_dir, f"{prefix}_fold0.npz"))
         if args.mode in ("south", "both"):
-            train_one_split("south", tr_south, VA_SOUTH, scenarios_by_name, pool, os.path.join(args.out_dir, f"{prefix}_south.npz"), use_dst, use_gpu)
+            _maybe_train("south", tr_south, VA_SOUTH, os.path.join(args.out_dir, f"{prefix}_south.npz"))
         if args.mode == "cv":
-            all_st = []
             for fid in range(4):
                 val_b = folds[fid]
                 tr_b = [b for b in bnames if b not in set(val_b)]
-                all_st.append(
-                    train_one_split(f"fold{fid}", tr_b, val_b, scenarios_by_name, pool, os.path.join(args.out_dir, f"{prefix}_fold{fid}.npz"), use_dst, use_gpu)
-                )
-            st = np.vstack(all_st).mean(axis=0)
-            print(f"\n=== 4-FOLD 64-BLDG v11 OOF ===\n  all_N0={st[0]:.4f} | Top20-Pk: L={st[1]:.4f}, V={st[2]:.4f}, NET={st[3]:.4f}", flush=True)
-            train_one_split("south", tr_south, VA_SOUTH, scenarios_by_name, pool, os.path.join(args.out_dir, f"{prefix}_south.npz"), use_dst, use_gpu)
+                _maybe_train(f"fold{fid}", tr_b, val_b, os.path.join(args.out_dir, f"{prefix}_fold{fid}.npz"))
+            _maybe_train("south", tr_south, VA_SOUTH, os.path.join(args.out_dir, f"{prefix}_south.npz"))
         if args.mode == "full":
-            train_one_split("full64", bnames, [], scenarios_by_name, pool, os.path.join(args.out_dir, f"{prefix}_full.npz"), use_dst, use_gpu)
+            _maybe_train("full64", bnames, [], os.path.join(args.out_dir, f"{prefix}_full.npz"))
 
 
 if __name__ == "__main__":

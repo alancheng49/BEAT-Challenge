@@ -167,12 +167,37 @@ def export_mlp_weights_to_arrays(coefs, intercepts, mu, invsd, prefix):
 
 
 def prepare_fast_trees(W: dict) -> dict:
+    """Prepare flattened contiguous tree arrays and EXACTLY fuse (A + B) tree pairs into one pass!"""
     out = dict(W)
     prefixes = sorted({k[:-1] for k in W if k.endswith("F")})
+    fused_b = set()
     for p in prefixes:
+        if p in fused_b:
+            continue
+        base = p[:-1]
+        pB = base + "B_"
+        wb = float(W[base + "wb"][0]) if (pB + "F") in W and (base + "wb") in W else 0.0
+        wm = float(W[base + "wm"][0]) if (base + "M_NL") in W and (base + "wm") in W else 0.0
         F = np.ascontiguousarray(W[p + "F"], dtype=np.int32)
         TH = np.ascontiguousarray(W[p + "TH"], dtype=np.float32)
         VAL = np.ascontiguousarray(W[p + "VAL"], dtype=np.float32)
+        bp = float(W[p + "bp"][0])
+
+        if wb > 0.0 and (pB + "F") in W and W[pB + "VAL"].shape[1] == VAL.shape[1]:
+            wa = max(0.0, 1.0 - wb - wm)
+            FB = np.ascontiguousarray(W[pB + "F"], dtype=np.int32)
+            THB = np.ascontiguousarray(W[pB + "TH"], dtype=np.float32)
+            VALB = np.ascontiguousarray(W[pB + "VAL"], dtype=np.float32)
+            bpB = float(W[pB + "bp"][0])
+            F = np.ascontiguousarray(np.vstack([F, FB]), dtype=np.int32)
+            TH = np.ascontiguousarray(np.vstack([TH, THB]), dtype=np.float32)
+            VAL = np.ascontiguousarray(np.vstack([VAL * np.float32(wa), VALB * np.float32(wb)]), dtype=np.float32)
+            bp = wa * bp + wb * bpB
+            out[p + "fused_ab"] = True
+            fused_b.add(pB)
+        else:
+            out[p + "fused_ab"] = False
+
         T, nin = F.shape
         nleaf = VAL.shape[1]
         depth = int(round(math.log2(nleaf)))
@@ -181,7 +206,7 @@ def prepare_fast_trees(W: dict) -> dict:
         out[p + "VAL1"] = VAL.ravel()
         out[p + "B_in"] = np.arange(T, dtype=np.int32) * nin
         out[p + "B_lf"] = np.arange(T, dtype=np.int32) * nleaf
-        out[p + "bp_f"] = float(W[p + "bp"][0])
+        out[p + "bp_f"] = bp
         out[p + "T"] = T
         out[p + "nin"] = nin
         out[p + "D"] = depth
@@ -228,10 +253,12 @@ def fast_mlp_predict(W: dict, prefix: str, X: np.ndarray) -> np.ndarray:
 def fast_predict(W: dict, prefix: str, X: np.ndarray) -> np.ndarray:
     r = fast_predict1(W, prefix, X)
     base = prefix[:-1]
-    pB = base + "B_"
     pM = base + "M_"
-    wb = float(W[base + "wb"][0]) if (pB + "T") in W else 0.0
     wm = float(W[base + "wm"][0]) if (pM + "NL") in W else 0.0
+    if W.get(prefix + "fused_ab", False):
+        return (r + wm * fast_mlp_predict(W, pM, X)) if wm > 0.0 else r
+    pB = base + "B_"
+    wb = float(W[base + "wb"][0]) if (pB + "T") in W else 0.0
     if wb > 0.0 or wm > 0.0:
         wa = max(0.0, 1.0 - wb - wm)
         out = wa * r

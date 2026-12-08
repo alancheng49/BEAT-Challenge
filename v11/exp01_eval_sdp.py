@@ -201,14 +201,14 @@ def resolve_weights(weights_dir: str, prefix: str, folds):
 
 def screen_presets():
     return [
-        ("SDP_exact_b10", SDPConfig(beta=1.00, beta_fut_ratio=1.00, chg_guard_beta=1.30, ufut_scale=0.75, cloud_k=0.0)),
-        ("SDP_cvar_b135", SDPConfig(beta=1.35, beta_fut_ratio=0.85, chg_guard_beta=1.50, ufut_scale=0.72, cloud_k=0.0)),
-        ("SDP_cvar_b180", SDPConfig(beta=1.80, beta_fut_ratio=0.80, chg_guard_beta=1.60, ufut_scale=0.68, cloud_k=0.0)),
-        ("SDP_cvar_b240", SDPConfig(beta=2.40, beta_fut_ratio=0.75, chg_guard_beta=1.80, ufut_scale=0.65, cloud_k=0.0)),
-        ("SDP_cloud_b135", SDPConfig(beta=1.35, beta_fut_ratio=0.85, chg_guard_beta=1.50, ufut_scale=0.72, cloud_k=0.40, cloud_drop_frac=0.72)),
-        ("SDP_cloud_b180", SDPConfig(beta=1.80, beta_fut_ratio=0.80, chg_guard_beta=1.60, ufut_scale=0.68, cloud_k=0.45, cloud_drop_frac=0.75)),
-        ("SDP_recourse_lowU", SDPConfig(beta=1.50, beta_fut_ratio=0.70, chg_guard_beta=1.70, ufut_scale=0.45, ufut_decay=0.96, cloud_k=0.35)),
-        ("SDP_tight_u0", SDPConfig(beta=1.60, beta_fut_ratio=0.80, chg_guard_beta=1.80, u0_scale=1.15, ufut_scale=0.60, tail_mult=1.35, cloud_k=0.40)),
+        ("v111_base_b10",   SDPConfig(G=25, H=36, beta=1.00, beta_fut_ratio=1.00, split_pv_p=0.06, use_chg_gate=True)),
+        ("v111_bf080",      SDPConfig(G=25, H=36, beta=1.00, beta_fut_ratio=0.80, split_pv_p=0.06, use_chg_gate=True)),
+        ("v111_bf065",      SDPConfig(G=25, H=36, beta=1.00, beta_fut_ratio=0.65, split_pv_p=0.06, use_chg_gate=True)),
+        ("v111_lowB_085",   SDPConfig(G=25, H=36, beta=0.85, beta_fut_ratio=0.85, split_pv_p=0.06, use_chg_gate=True)),
+        ("v111_noSplitPV",  SDPConfig(G=25, H=36, beta=1.00, beta_fut_ratio=0.85, split_pv_p=0.00, use_chg_gate=True)),
+        ("v111_strongPV",   SDPConfig(G=25, H=36, beta=1.00, beta_fut_ratio=0.85, split_pv_p=0.10, use_chg_gate=True)),
+        ("v111_win2h_chg",  SDPConfig(G=25, H=36, beta=1.00, beta_fut_ratio=0.85, split_pv_p=0.06, win2h_chg_w=0.80, c_rate_cap=0.25)),
+        ("v111_H48_G33",    SDPConfig(G=33, H=48, beta=1.00, beta_fut_ratio=0.85, split_pv_p=0.06, use_chg_gate=True)),
     ]
 
 
@@ -221,20 +221,25 @@ def run_coordinate_opt(pool, folds, w_f0, w_south, model_family, init_cfg: SDPCo
     best_f0 = summarize("init_F0", r_f0, base_cv64)
     best_so = summarize("init_South", r_so, base_south)
     # Composite selection criterion protects out-of-distribution generalization (South->North!)
-    best_obj = 0.55 * best_f0 + 0.45 * best_so
+    best_obj = 0.50 * best_f0 + 0.50 * best_so
 
     grid_specs = [
-        ("beta",           [1.0, 1.25, 1.55, 1.90, 2.30, 2.80]),
-        ("beta_fut_ratio", [0.40, 0.60, 0.75, 0.90, 1.05]),
-        ("ufut_scale",     [0.25, 0.45, 0.65, 0.85, 1.05]),
-        ("u0_scale",       [0.85, 1.00, 1.15, 1.30]),
-        ("chg_guard_beta", [1.00, 1.35, 1.75, 2.25]),
-        ("cloud_k",        [0.00, 0.25, 0.45, 0.70, 1.00]),
-        ("cloud_drop_frac",[0.55, 0.72, 0.88]),
-        ("tail_mult",      [1.10, 1.25, 1.45, 1.65]),
-        ("ufut_decay",     [0.94, 0.97, 0.99, 1.00]),
-        ("hold_w",         [0.00, 0.015, 0.035, 0.07]),
-        ("G",              [41, 61]),
+        ("beta",           [0.75, 0.88, 1.00, 1.15, 1.30]),
+        ("beta_fut_ratio", [0.55, 0.70, 0.85, 1.00, 1.15]),
+        ("ufut_scale",     [0.55, 0.70, 0.85, 1.00, 1.15]),
+        ("u0_scale",       [0.85, 0.95, 1.05, 1.15, 1.25]),
+        ("split_pv_p",     [0.00, 0.03, 0.06, 0.10, 0.14]),
+        ("c_rate_cap",     [0.30, 0.42, 0.50, 0.70, 1.00]),
+        ("ramp_guard_chg", [0.85, 0.95, 1.00, 1.08]),
+        ("fut_floor_frac", [0.55, 0.65, 0.78]),
+        ("win2h_chg_w",    [0.00, 0.72, 0.85]),
+        ("pv_trust",       [0.62, 0.78, 0.90, 1.00]),
+        ("k_chg0",         [1.05, 1.30, 1.55]),
+        ("chg_guard_beta", [1.00, 1.40, 1.90]),
+        ("tail_mult",      [1.10, 1.25, 1.45]),
+        ("hold_w",         [0.0002, 0.0005, 0.002, 0.008]),
+        ("G",              [25, 33]),
+        ("H",              [36, 48]),
     ]
 
     history = []
@@ -246,14 +251,12 @@ def run_coordinate_opt(pool, folds, w_f0, w_south, model_family, init_cfg: SDPCo
             for cand in candidates:
                 if cand == cur_val:
                     continue
-                if pname == "cloud_drop_frac" and best_cfg.cloud_k <= 1e-9:
-                    continue
                 try_cfg = dataclasses.replace(best_cfg, **{pname: cand})
                 rf = eval_split(pool, folds[0], w_f0, model_family, try_cfg)
                 rs = eval_split(pool, VA_SOUTH, w_south, model_family, try_cfg)
                 mf = float(np.mean([v["savings_pct"] for v in rf.values()]))
                 ms = float(np.mean([v["savings_pct"] for v in rs.values()]))
-                obj = 0.55 * mf + 0.45 * ms
+                obj = 0.50 * mf + 0.50 * ms
                 tag = f"{pname}={cand}"
                 mark = " *** NEW BEST!" if obj > best_obj + 1e-4 else ""
                 print(f"  {tag:24s} -> F0={mf:6.3f}% | South={ms:6.3f}% | obj={obj:6.4f}{mark}", flush=True)
@@ -286,6 +289,7 @@ def main():
     ap.add_argument("--config-json", default=None)
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 4) - 1))
     ap.add_argument("--out-dir", default=os.path.join(REPO_DIR, "outputs"))
+    ap.add_argument("--tag", default="")
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -308,22 +312,25 @@ def main():
                 rs = eval_split(pool, VA_SOUTH, w_south, args.model_family, scfg)
                 mf = summarize(f"{name}_F0", rf, base_cv64)
                 ms = summarize(f"{name}_So", rs, base_south)
-                obj = 0.55 * mf + 0.45 * ms
+                obj = 0.50 * mf + 0.50 * ms
                 summary.append(dict(name=name, f0=mf, south=ms, obj=obj, cfg=dataclasses.asdict(scfg), detail_f0=rf, detail_south=rs))
                 if obj > best_obj:
                     best_obj = obj
                     best_cfg = scfg
-            out_p = os.path.join(args.out_dir, f"screen_{args.model_family}.json")
+            tag_sfx = f"_{args.tag}" if args.tag else ""
+            out_p = os.path.join(args.out_dir, f"screen_{args.model_family}{tag_sfx}.json")
             with open(out_p, "w") as f:
                 json.dump(summary, f, indent=2)
-            with open(os.path.join(args.out_dir, f"best_sdp_cfg_{args.model_family}.json"), "w") as f:
+            with open(os.path.join(args.out_dir, f"best_sdp_cfg_{args.model_family}{tag_sfx}.json"), "w") as f:
                 json.dump(dataclasses.asdict(best_cfg), f, indent=2)
             print(f"\nSaved screen results -> {out_p} ({time.perf_counter()-t_start:.1f}s)", flush=True)
 
         elif args.suite == "opt":
             init_cfg = SDPConfig()
             if args.config_json and os.path.exists(args.config_json):
-                init_cfg = SDPConfig(**json.load(open(args.config_json)))
+                raw_cfg = json.load(open(args.config_json))
+                valid_keys = {f.name for f in dataclasses.fields(SDPConfig)}
+                init_cfg = SDPConfig(**{k: v for k, v in raw_cfg.items() if k in valid_keys})
             run_coordinate_opt(pool, folds, w_f0, w_south, args.model_family, init_cfg, base_cv64, base_south, args.out_dir)
 
         elif args.suite == "lp_ablation":
@@ -340,7 +347,9 @@ def main():
         elif args.suite == "cv64":
             scfg = SDPConfig()
             if args.config_json and os.path.exists(args.config_json):
-                scfg = SDPConfig(**json.load(open(args.config_json)))
+                raw_cfg = json.load(open(args.config_json))
+                valid_keys = {f.name for f in dataclasses.fields(SDPConfig)}
+                scfg = SDPConfig(**{k: v for k, v in raw_cfg.items() if k in valid_keys})
             all_b = [b for fl in folds for b in fl]
             r64 = eval_split(pool, all_b, w_cv64, args.model_family, scfg)
             rso = eval_split(pool, VA_SOUTH, w_south, args.model_family, scfg)
